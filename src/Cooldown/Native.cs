@@ -49,6 +49,9 @@ namespace Cooldown
         [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] static extern IntPtr GetWindowLongPtr64(IntPtr hwnd, int index);
         [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] static extern IntPtr SetWindowLongPtr64(IntPtr hwnd, int index, IntPtr value);
         [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr hwnd, IntPtr dc);
+        [DllImport("gdi32.dll")] static extern int GetDeviceCaps(IntPtr dc, int index);
         [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] static extern bool GetCursorPos(out POINT point);
 
         public static IntPtr FindTaskbar() => FindWindow("Shell_TrayWnd", null);
@@ -126,6 +129,16 @@ namespace Cooldown
                 var style = (long)(uint)GetWindowLong32(hwnd, index);
                 SetWindowLong32(hwnd, index, unchecked((int)change(style)));
             }
+        }
+
+        // Milliseconds between screen refreshes; 60 Hz when the display won't say.
+        public static double FrameMilliseconds(IntPtr hwnd)
+        {
+            var dc = GetDC(hwnd);
+            if (dc == IntPtr.Zero) return 1000.0 / 60;
+            var hz = GetDeviceCaps(dc, 116 /* VREFRESH */);
+            ReleaseDC(hwnd, dc);
+            return hz > 1 ? 1000.0 / hz : 1000.0 / 60;
         }
 
         public static double Scale(IntPtr hwnd)

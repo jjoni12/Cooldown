@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,7 +25,9 @@ namespace Cooldown
             public double From;
             public TimeSpan Duration;
             public bool Rendered;
-            public readonly Stopwatch Clock = new Stopwatch();
+            public TimeSpan LastFrame;
+            public double Elapsed;
+            public double MaxStep;
         }
 
         readonly UsageStore _store;
@@ -234,6 +235,7 @@ namespace Cooldown
                 Render();
             }
             FitToScreen();
+            UpdateShadow();
             UpdateLayout();
             if (!Layout(out var x, out var y, out var slides)) return;
             PlaceAt(x, y);
@@ -285,7 +287,14 @@ namespace Cooldown
 
         void StartSlide(bool opening, double from)
         {
-            _slide = new Slide { Opening = opening, From = from, Duration = opening ? OpenDuration : CloseDuration };
+            _slide = new Slide
+            {
+                Opening = opening,
+                From = from,
+                Duration = opening ? OpenDuration : CloseDuration,
+                // A late frame counts as a little more than one on-time frame.
+                MaxStep = 1.5 * Native.FrameMilliseconds(_hwnd),
+            };
             SetShift(from);
             CompositionTarget.Rendering -= OnFrame;
             CompositionTarget.Rendering += OnFrame;
@@ -299,14 +308,22 @@ namespace Cooldown
                 StopSlide();
                 return;
             }
+            // Rendering can fire twice for one frame; only a new frame moves the panel.
+            var now = ((RenderingEventArgs)e).RenderingTime;
+            if (now == slide.LastFrame) return;
             // Draw one frame out of sight first, so the panel never rises with a stale picture.
             if (slide.Opening && !slide.Rendered)
             {
                 slide.Rendered = true;
+                slide.LastFrame = now;
                 return;
             }
-            if (!slide.Clock.IsRunning) slide.Clock.Start();
-            var t = Math.Min(1.0, slide.Clock.Elapsed.TotalMilliseconds / slide.Duration.TotalMilliseconds);
+            var step = slide.LastFrame == TimeSpan.Zero ? slide.MaxStep : (now - slide.LastFrame).TotalMilliseconds;
+            slide.LastFrame = now;
+            // The first frames on screen are slow to draw. Counting their full time would jump the panel
+            // most of the way at once, since the ease puts most of the travel up front.
+            slide.Elapsed += Math.Min(step, slide.MaxStep);
+            var t = Math.Min(1.0, slide.Elapsed / slide.Duration.TotalMilliseconds);
             SetShift(slide.Opening
                 ? Lerp(slide.From, 0, EaseOut(t))
                 : Lerp(slide.From, HiddenShift, EaseIn(t)));
@@ -409,9 +426,10 @@ namespace Cooldown
             var palette = Theme.Current;
             Panel.Background = palette.Surface;
             Panel.BorderBrush = palette.PanelStroke;
-            Shadow.Background = palette.Surface;
-            ShadowEffect.Opacity = palette.IsLight ? 0.18 : 0.45;
+            UpdateShadow();
         }
+
+        void UpdateShadow() => Shadow.Update(Theme.Current.IsLight ? 0.18 : 0.45, Native.Scale(_hwnd));
 
         void Render()
         {

@@ -1,6 +1,7 @@
 <Window x:Class="Cooldown.FlyoutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Cooldown"
         Title="Cooldown"
         Width="392" Height="600" ResizeMode="NoResize"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
@@ -12,11 +13,7 @@
     <Grid.RenderTransform>
       <TranslateTransform x:Name="PanelShift" />
     </Grid.RenderTransform>
-    <Border x:Name="Shadow" CornerRadius="8">
-      <Border.Effect>
-        <DropShadowEffect x:Name="ShadowEffect" BlurRadius="24" ShadowDepth="4" Direction="270" Color="Black" />
-      </Border.Effect>
-    </Border>
+    <local:PanelShadow x:Name="Shadow" />
 
     <Border x:Name="Panel" CornerRadius="8" BorderThickness="1">
       <Grid x:Name="Body">
