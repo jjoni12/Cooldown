@@ -20,10 +20,10 @@ AI 코딩 도구 사용 한도를 윈도우 11 작업 표시줄에서 바로 확
 |---|---|---|
 | Claude | 5시간, 주간, 모델별 주간 | [Claude Code](https://code.claude.com) 로그인 (`claude auth login`. 유료 플랜만 되고, 무료 플랜에는 Claude Code가 없습니다) |
 | GPT (Codex) | 5시간, 주간 (무료는 30일), Spark·워크스페이스 크레딧 한도 | [Codex CLI](https://github.com/openai/codex) 로그인 |
-| Cursor | 주간 또는 월간 (플랜에 따라) | Cursor 앱 로그인 |
-| GitHub Copilot | 월간 | [GitHub CLI](https://cli.github.com) 로그인 (`gh auth login`) |
+| Cursor (현 Grok Build) | Cursor 플랜은 월간, Grok과 통합한 플랜은 주간 | Grok Build 데스크톱 앱(구 Cursor) 로그인 |
+| GitHub Copilot | 월간 (AI 크레딧으로 과금하는 플랜은 GitHub가 한도를 알려 주지 않아 사용한 크레딧) | [GitHub CLI](https://cli.github.com) 로그인 (`gh auth login`) |
 | Antigravity | 5시간, 주간 | Antigravity CLI(`agy` 1.1.11 이상) 로그인 |
-| Grok | 주간 (Grok 서비스들이 같이 쓰는 SuperGrok 사용량) | xAI Grok Build CLI 로그인 (`grok login`, SuperGrok 또는 X Premium+) |
+| Grok | 주간 (Grok 앱과 Grok Build가 같이 쓰는 사용량) | Grok Build CLI 로그인 (`grok login`)과 유료 Grok 플랜 |
 | OpenCode Go | 5시간, 주간, 월간 | [OpenCode](https://opencode.ai)에서 콘솔 로그인 또는 Go API 키 등록 |
 
 PC에서 찾은 서비스가 먼저 표시되고, 나머지는 **설정**에서 켜고 끌 수 있습니다.
@@ -40,6 +40,8 @@ PC에서 찾은 서비스가 먼저 표시되고, 나머지는 **설정**에서 
 업데이트할 때는 Cooldown을 종료하고(**설정 → Cooldown 종료**) 새 버전을 같은 폴더에 덮어 풀면 됩니다.
 
 ## 사용법
+
+![패널을 열고 설정에서 작업 표시줄 표시를 사용량으로 바꾸는 모습](docs/demo.gif)
 
 - 작업 표시줄의 서비스마다 로고, 바 두 줄, 초기화까지 남은 시간(`5h 12m`, `1d 1h` 등)이 나옵니다. 대신 사용량(`42%` 등)을 보려면 **설정 → 작업 표시줄에 표시**를 **사용량**으로 바꾸세요.
 - 아직 쓰지 않은 한도는 시계가 시작되지 않았으므로 한도 길이(`5h`, `7d`)를 흐리게 보여 줍니다.
@@ -58,7 +60,7 @@ Cooldown이 쓰는 로그인은 Claude Code 것 하나뿐입니다. 만료되면
 |---|---|
 | Claude | Claude Code 로그인 → `api.anthropic.com/api/oauth/usage` (Claude Code `/usage`와 같은 데이터). 만료된 로그인은 Claude Code처럼 `platform.claude.com/v1/oauth/token`에서 갱신합니다 |
 | GPT | Codex CLI 로그인 → `chatgpt.com/backend-api/wham/usage` (Codex CLI가 묻는 방식 그대로) |
-| Cursor | Cursor에 저장된 로그인(읽기 전용) → `cursor.com/api/usage-summary` (cursor.com 대시보드가 묻는 방식 그대로) |
+| Cursor | Grok Build(구 Cursor) 데스크톱 앱에 저장된 로그인(읽기 전용) → `cursor.com/api/usage-summary` (웹 대시보드가 묻는 방식 그대로) |
 | GitHub Copilot | `gh api /copilot_internal/user`. 요청은 GitHub CLI가 보내서 Cooldown은 GitHub 토큰을 다루지 않습니다 |
 | Antigravity | 공식 명령 `agy -p /usage` |
 | Grok | Grok Build CLI에 저장된 로그인(`~/.grok/auth.json`, 읽기 전용) → `cli-chat-proxy.grok.com/v1/billing` (Grok CLI가 묻는 방식 그대로). 로그인은 약 일주일 유지되고 `grok` CLI만 갱신합니다 |

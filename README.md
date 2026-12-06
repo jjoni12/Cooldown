@@ -20,10 +20,10 @@ See how much of your AI coding limits you've used, right on the Windows 11 taskb
 |---|---|---|
 | Claude | 5-hour, weekly, per-model weekly | Signed in to [Claude Code](https://code.claude.com) (`claude auth login`; a paid plan, as Free has no Claude Code) |
 | GPT (Codex) | 5-hour, weekly (30 days on Free), plus Spark and workspace credit caps | Signed in to [Codex CLI](https://github.com/openai/codex) |
-| Cursor | Weekly or monthly, by plan | Signed in to the Cursor app |
-| GitHub Copilot | Monthly | Signed in to [GitHub CLI](https://cli.github.com) (`gh auth login`) |
+| Cursor (now Grok Build) | Monthly on Cursor plans; weekly on plans unified with Grok | Signed in to the Grok Build desktop app, formerly Cursor |
+| GitHub Copilot | Monthly (on plans billed in AI credits, the credits used, since GitHub doesn't share the limit) | Signed in to [GitHub CLI](https://cli.github.com) (`gh auth login`) |
 | Antigravity | 5-hour, weekly | Signed in to the Antigravity CLI (`agy` 1.1.11+) |
-| Grok | Weekly (the SuperGrok pool shared by Grok's products) | Signed in to xAI's Grok Build CLI (`grok login`; SuperGrok or X Premium+) |
+| Grok | Weekly (the pool that Grok's apps and Grok Build share) | Signed in to the Grok Build CLI (`grok login`) with a paid Grok plan |
 | OpenCode Go | 5-hour, weekly, monthly | [OpenCode](https://opencode.ai) with a Console sign-in or Go API key |
 
 Cooldown shows the services it finds on your PC; turn others on or off in **Settings**.
@@ -40,6 +40,8 @@ Requires Windows 11. Nothing else to install: it runs on .NET Framework 4.8, whi
 To update, quit Cooldown (**Settings → Quit Cooldown**) and unzip the new version over the old one.
 
 ## Using it
+
+![Opening the panel, then switching the taskbar to show usage in Settings](docs/demo.gif)
 
 - Each service on the taskbar shows a logo, two bars and the time left until reset, like `5h 12m` or `1d 1h`. To see how much you've used instead, like `42%`, set **Settings → On the taskbar** to **Usage**.
 - A limit you haven't used yet shows its length dimmed (`5h`, `7d`), since its clock hasn't started.
@@ -58,7 +60,7 @@ The one sign-in Cooldown writes is Claude Code's: once it has expired, Cooldown 
 |---|---|
 | Claude | Claude Code's sign-in → `api.anthropic.com/api/oauth/usage`, the data behind Claude Code's `/usage`. An expired sign-in is renewed at `platform.claude.com/v1/oauth/token`, as Claude Code renews it |
 | GPT | Codex CLI's sign-in → `chatgpt.com/backend-api/wham/usage`, as the Codex CLI asks it |
-| Cursor | Cursor's saved sign-in (read-only) → `cursor.com/api/usage-summary`, as the cursor.com dashboard asks it |
+| Cursor | The Grok Build (formerly Cursor) desktop app's saved sign-in (read-only) → `cursor.com/api/usage-summary`, as the web dashboard asks it |
 | GitHub Copilot | `gh api /copilot_internal/user`; the GitHub CLI signs the request, so Cooldown never handles your GitHub token |
 | Antigravity | The official `agy -p /usage` command |
 | Grok | Grok Build CLI's sign-in (`~/.grok/auth.json`, read-only) → `cli-chat-proxy.grok.com/v1/billing`, as the Grok CLI asks it. The sign-in lasts about a week and only the `grok` CLI renews it |
