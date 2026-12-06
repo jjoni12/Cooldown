@@ -34,9 +34,6 @@ namespace Cooldown
         public string Error;
         public DateTimeOffset? FetchedAt;
 
-        /// <summary>Another service whose limit this one also spends ("grok" for a Cursor plan unified with Grok).</summary>
-        public string SharedWith;
-
         /// <summary>The two bars on the taskbar, shortest first; model-specific limits ("1w|Fable") only when nothing else is reported.</summary>
         public List<UsageWindow> ChipWindows
         {

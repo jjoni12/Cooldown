@@ -62,7 +62,7 @@ To update, quit Cooldown (**Settings → Quit Cooldown**) and unzip the new vers
 |---|---|---|
 | Claude | 5-hour, weekly and per-model weekly (such as Fable). Verified Ultra accounts have no 5-hour limit | Signed in to [Claude Code](https://code.claude.com) (`claude auth login`) on a paid plan; Free has no Claude Code |
 | GPT (Codex) | 5-hour (none on Pro), weekly (30 days on Free), plus extra model limits and workspace credit caps | Signed in to [Codex CLI](https://github.com/openai/codex) |
-| Grok Build (formerly Cursor) | Monthly on Cursor plans. Plans unified with Grok spend Grok's weekly pool, so Cursor and Grok show as one **Grok Build** item | Signed in to the Grok Build desktop app; on Cursor plans Cooldown still labels it Cursor |
+| Grok Build (formerly Cursor) | Monthly on Cursor plans; weekly on plans unified with Grok | Signed in to the Grok Build desktop app; Cooldown still labels it Cursor |
 | GitHub Copilot | Monthly. On plans billed in AI credits, the credits used, since GitHub's usage data doesn't include the allowance | Signed in to [GitHub CLI](https://cli.github.com) (`gh auth login`) |
 | Antigravity | 5-hour and weekly; Free and Google AI Plus get weekly only | Signed in to the Antigravity CLI (`agy` 1.1.11+) |
 | Grok | Weekly: the pool that Grok's apps and Grok Build share on paid Grok plans | Signed in to the Grok Build CLI (`grok login`) |
@@ -102,7 +102,7 @@ Install Cooldown and sign in to Claude Code. The taskbar then shows the same 5-h
 Cooldown shows the time left on the taskbar, such as `2h 14m`. Click it to see every Codex limit with its reset time.
 
 **Does it work with Grok Build, the app that used to be Cursor?**
-Yes. Cursor became the Grok Build desktop app in November 2026, and Cooldown reads the same sign-in. On a legacy Cursor plan it shows as **Cursor**, with its own monthly limit, and the Grok Build CLI (`grok`) shows separately as **Grok**. Once the plan is unified with Grok, both spend one weekly pool, so Cooldown shows them as a single **Grok Build** item.
+Yes. Cursor became the Grok Build desktop app in November 2026, and Cooldown reads the same sign-in. The Grok Build CLI (`grok`) shows up separately as **Grok**.
 
 **Why is there no 5-hour bar for my account?**
 Some plans have no 5-hour limit: verified Claude Ultra, ChatGPT Pro in Codex, and Antigravity's Free and Google AI Plus plans. Cooldown shows only the limits the service reports.
