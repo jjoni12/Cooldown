@@ -29,7 +29,21 @@ namespace Cooldown.Providers
                 ("1w", TimeSpan.FromDays(7), 93, new TimeSpan(1, 2, 0, 0), false)),
             new DemoProvider("cursor", "Cursor",
                 ("1w", TimeSpan.FromDays(7), 52, new TimeSpan(3, 9, 0, 0), true)),
+            new DemoProvider("copilot", "Copilot",
+                ("premium", TimeSpan.FromDays(30), 34, new TimeSpan(17, 0, 0, 0), true)),
+            new DemoProvider("antigravity", "Antigravity · Gemini",
+                ("5h", TimeSpan.FromHours(5), 12, new TimeSpan(4, 10, 0), false),
+                ("1w", TimeSpan.FromDays(7), 27, new TimeSpan(5, 3, 0, 0), false)),
+            new DemoProvider("grok", "Grok",
+                ("1w", TimeSpan.FromDays(7), 8, new TimeSpan(6, 1, 0, 0), false)),
+            new DemoProvider("opencode", "OpenCode Go",
+                ("5h", TimeSpan.FromHours(5), 31, new TimeSpan(1, 50, 0), false),
+                ("1w", TimeSpan.FromDays(7), 44, new TimeSpan(2, 8, 0, 0), false),
+                ("1mo", TimeSpan.FromDays(30), 19, new TimeSpan(21, 0, 0, 0), true)),
         };
+
+        // Every service is listed in settings, but only the first three start out shown.
+        public static readonly string[] HiddenAtStart = { "copilot", "antigravity", "grok", "opencode" };
 
         public string Id { get; }
         public string Name { get; }

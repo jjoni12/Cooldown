@@ -29,11 +29,17 @@ namespace Cooldown
 
         static Settings() => Load();
 
-        public static bool IsShown(string serviceId) => Providers.DemoProvider.On || !Hidden.Contains(serviceId);
+        // Demo mode keeps its own list, so it never shows or hides anything in the real settings.
+        static readonly HashSet<string> DemoHidden = new HashSet<string>(Providers.DemoProvider.HiddenAtStart);
+
+        static HashSet<string> HiddenNow => Providers.DemoProvider.On ? DemoHidden : Hidden;
+
+        public static bool IsShown(string serviceId) => !HiddenNow.Contains(serviceId);
 
         // A service seen for the first time starts out shown only if this PC is set up for it.
         public static void Introduce(IReadOnlyList<IUsageProvider> providers)
         {
+            if (Providers.DemoProvider.On) return;
             var fresh = providers.Where(p => !Known.Contains(p.Id)).ToList();
             if (fresh.Count == 0) return;
             foreach (var provider in fresh)
@@ -50,11 +56,11 @@ namespace Cooldown
             if (IsShown(serviceId))
             {
                 if (allIds.Count(IsShown) <= 1) return;
-                Hidden.Add(serviceId);
+                HiddenNow.Add(serviceId);
             }
             else
             {
-                Hidden.Remove(serviceId);
+                HiddenNow.Remove(serviceId);
             }
             SaveAndNotify();
         }
