@@ -69,7 +69,31 @@ namespace Cooldown
         IEnumerable<IUsageProvider> Shown => _providers.Where(p => Settings.IsShown(p.Id));
 
         public IReadOnlyList<ServiceUsage> Snapshot =>
-            Shown.Select(p => _latest.TryGetValue(p.Id, out var u) ? u : ServiceUsage.Empty(p)).ToList();
+            MergeGrokBuild(Shown.Select(p => _latest.TryGetValue(p.Id, out var u) ? u : ServiceUsage.Empty(p)).ToList());
+
+        // Cursor is now the Grok Build app, and a Cursor plan unified with Grok spends the same weekly pool
+        // as the grok CLI. Shown as one Grok Build item, in Cursor's place, instead of the same bar twice.
+        // Kept apart when the grok CLI reports a pool that resets at another time (another account, say).
+        internal static List<ServiceUsage> MergeGrokBuild(List<ServiceUsage> services)
+        {
+            var cursor = services.FirstOrDefault(u => u.Id == "cursor" && u.SharedWith == "grok" && u.Windows.Count > 0);
+            if (cursor == null) return services;
+            var grok = services.FirstOrDefault(u => u.Id == "grok");
+            var grokReset = grok?.Windows.FirstOrDefault()?.ResetsAt;
+            var cursorReset = cursor.Windows[0].ResetsAt;
+            if (grokReset.HasValue && cursorReset.HasValue && Math.Abs((grokReset.Value - cursorReset.Value).TotalHours) > 1) return services;
+
+            var merged = new ServiceUsage
+            {
+                Id = "grok",
+                Name = "Grok Build",
+                Windows = cursor.Windows,
+                Error = cursor.Error,
+                FetchedAt = cursor.FetchedAt,
+                SharedWith = cursor.SharedWith,
+            };
+            return services.Where(u => u != grok).Select(u => u == cursor ? merged : u).ToList();
+        }
 
         public DateTimeOffset? LastUpdated =>
             _latest.Values.Where(u => u.FetchedAt.HasValue).Select(u => u.FetchedAt).DefaultIfEmpty(null).Max();
@@ -218,6 +242,7 @@ namespace Cooldown
             {
                 result.Windows = previous.Windows;
                 result.FetchedAt = previous.FetchedAt;
+                result.SharedWith = previous.SharedWith;
             }
             _latest[provider.Id] = result;
 

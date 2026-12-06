@@ -62,7 +62,7 @@ Cooldown은 AI 코딩 도구의 사용 한도를 얼마나 썼는지, 각 한도
 |---|---|---|
 | Claude | 5시간, 주간, 모델별 주간(Fable 등). 인증된 Ultra 계정은 5시간 한도가 없습니다 | 유료 플랜으로 [Claude Code](https://code.claude.com) 로그인 (`claude auth login`). 무료 플랜에는 Claude Code가 없습니다 |
 | GPT (Codex) | 5시간(Pro는 없음), 주간(무료는 30일), 추가 모델 한도와 워크스페이스 크레딧 한도 | [Codex CLI](https://github.com/openai/codex) 로그인 |
-| Grok Build (구 Cursor) | Cursor 플랜은 월간, Grok과 통합한 플랜은 주간 | Grok Build 데스크톱 앱 로그인. Cooldown에는 아직 Cursor로 표시됩니다 |
+| Grok Build (구 Cursor) | Cursor 플랜은 월간. Grok과 통합한 플랜은 Grok의 주간 사용량을 같이 써서 Cursor와 Grok을 **Grok Build** 한 칸으로 보여 줍니다 | Grok Build 데스크톱 앱 로그인. Cursor 플랜에서는 Cooldown에 아직 Cursor로 표시됩니다 |
 | GitHub Copilot | 월간. AI 크레딧으로 과금하는 플랜은 GitHub 사용량 데이터에 한도가 없어서 사용한 크레딧 | [GitHub CLI](https://cli.github.com) 로그인 (`gh auth login`) |
 | Antigravity | 5시간, 주간. Free와 Google AI Plus는 주간만 | Antigravity CLI(`agy` 1.1.11 이상) 로그인 |
 | Grok | 주간: 유료 Grok 플랜에서 Grok 앱과 Grok Build가 같이 쓰는 사용량 | Grok Build CLI 로그인 (`grok login`) |
@@ -102,7 +102,7 @@ Cooldown을 설치하고 Claude Code에 로그인하세요. 작업 표시줄에 
 작업 표시줄에 남은 시간(`2h 14m` 등)이 나옵니다. 누르면 Codex의 모든 한도와 초기화 시각을 볼 수 있습니다.
 
 **Cursor가 바뀐 Grok Build에서도 되나요?**
-네. Cursor는 2026년 11월에 Grok Build 데스크톱 앱이 됐고, Cooldown은 같은 로그인을 읽습니다. Grok Build CLI(`grok`)는 **Grok**으로 따로 표시됩니다.
+네. Cursor는 2026년 11월에 Grok Build 데스크톱 앱이 됐고, Cooldown은 같은 로그인을 읽습니다. 기존 Cursor 플랜이면 자체 월간 한도와 함께 **Cursor**로, Grok Build CLI(`grok`)는 **Grok**으로 따로 표시됩니다. 플랜을 Grok과 통합하면 둘이 주간 사용량 하나를 같이 쓰므로 **Grok Build** 한 칸으로 합쳐 보여 줍니다.
 
 **제 계정에는 왜 5시간 바가 없나요?**
 5시간 한도가 없는 플랜이 있습니다: 인증된 Claude Ultra, Codex의 ChatGPT Pro, Antigravity의 Free와 Google AI Plus. Cooldown은 서비스가 알려 주는 한도만 보여 줍니다.

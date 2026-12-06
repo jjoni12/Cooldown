@@ -39,7 +39,7 @@ namespace Cooldown.Providers
             if (status != 200) throw UsageException.Server(Name, status);
 
             var weekly = await WeeklyPool(headers, ct);
-            if (weekly != null) return new ServiceUsage { Id = Id, Name = Name, Windows = { weekly } };
+            if (weekly != null) return new ServiceUsage { Id = Id, Name = Name, Windows = { weekly }, SharedWith = "grok" };
 
             var root = Json.Parse(body);
             var used = PlanPercent(root);
